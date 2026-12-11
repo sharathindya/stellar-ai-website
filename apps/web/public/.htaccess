@@ -9,6 +9,11 @@
   RewriteRule ^careers/bd-ai-growth-intern/?$ /pages/bd-ai-growth-intern.html [L]
   RewriteRule ^careers/Stellar-Agents-BD-AI-Growth-Internship-JD\.pdf$ /docs/Stellar-Agents-BD-AI-Growth-Internship-JD.pdf [L]
 
+  # Standalone billing / RCM page. A real file (not the SPA shell) so /billing and
+  # /billing/ survive a direct load and a refresh on Hostinger. Assets live under
+  # /billing/assets/ and are served as files, ahead of the homepage fallback.
+  RewriteRule ^billing/?$ /billing/index.html [L]
+
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
   RewriteRule . /index.html [L]
