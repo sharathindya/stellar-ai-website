@@ -5,7 +5,7 @@
   "scripts": {
     "setup": "npm install",
     "dev": "concurrently --kill-others --raw \"npm run dev --prefix apps/web\" \"npm run dev --prefix apps/pocketbase\"",
-    "build": "npm run build --prefix apps/web && npm run build --prefix sites/billing",
+    "build": "npm run build --prefix apps/web && npm ci --prefix sites/billing --include=dev && npm run build --prefix sites/billing",
     "start": "concurrently --kill-others --raw \"npm run start --prefix apps/pocketbase\"",
     "lint": "concurrently --raw \"npm run lint --prefix apps/web\""
   },
