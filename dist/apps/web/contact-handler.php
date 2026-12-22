@@ -1,11 +1,40 @@
 <?php
 header('Content-Type: application/json; charset=utf-8');
 
+// Recipients: comma-separated STELLAR_CONTACT_TO if set, otherwise both default inboxes.
+function contactRecipients(): array {
+    $configured = trim((string)(getenv('STELLAR_CONTACT_TO') ?: ''));
+    $raw = $configured !== '' ? $configured : 'sarath@stellaragents.in,murphy@stellaragents.in';
+    $recipients = [];
+    foreach (explode(',', $raw) as $address) {
+        $address = trim(str_replace(["\r", "\n"], '', $address));
+        if ($address !== '' && filter_var($address, FILTER_VALIDATE_EMAIL) && !in_array($address, $recipients, true)) {
+            $recipients[] = $address;
+        }
+    }
+    return $recipients;
+}
+
+function cleanField($value, int $max = 200): string {
+    $value = is_scalar($value) ? (string)$value : '';
+    $value = trim(str_replace(["\r", "\n"], ' ', $value));
+    return function_exists('mb_substr') ? mb_substr($value, 0, $max) : substr($value, 0, $max);
+}
+
 function sendContactEmail(array $data): array {
-    $to = getenv('STELLAR_CONTACT_TO') ?: 'sarath@stellaragents.in';
+    $recipients = contactRecipients();
+    if (empty($recipients)) {
+        return ['ok' => false, 'provider' => 'none'];
+    }
     $from = getenv('STELLAR_CONTACT_FROM') ?: 'no-reply@stellaragents.in';
-    $replyTo = trim((string)($data['email'] ?? '')) ?: $from;
-    $subject = 'New contact enquiry from Stellar AI Agents';
+    $replyTo = trim(str_replace(["\r", "\n"], '', (string)($data['email'] ?? ''))) ?: $from;
+    $source = cleanField($data['source'] ?? '');
+    $course = cleanField($data['course'] ?? '');
+    $isAcademy = stripos($source, 'academy') !== false;
+    $subject = $isAcademy ? 'New Stellar Academy enquiry' : 'New contact enquiry from Stellar AI Agents';
+    if ($course !== '') {
+        $subject .= ' - ' . $course;
+    }
 
     $lines = [];
     $lines[] = 'Name: ' . ($data['name'] ?? '');
@@ -13,6 +42,9 @@ function sendContactEmail(array $data): array {
     $lines[] = 'Company: ' . ($data['company'] ?? '');
     $lines[] = 'Phone: ' . ($data['phone'] ?? '');
     $lines[] = 'Interest: ' . ($data['interest'] ?? '');
+    if ($course !== '') {
+        $lines[] = 'Course: ' . $course;
+    }
     $lines[] = 'Source: ' . ($data['source'] ?? '');
     $lines[] = 'Submitted At: ' . ($data['submittedAt'] ?? '');
     $lines[] = '';
@@ -32,7 +64,9 @@ function sendContactEmail(array $data): array {
             $mail->Username = getenv('SMTP_USERNAME') ?: '';
             $mail->Password = getenv('SMTP_PASSWORD') ?: '';
             $mail->setFrom($from, 'Stellar AI Agents');
-            $mail->addAddress($to);
+            foreach ($recipients as $address) {
+                $mail->addAddress($address);
+            }
             $mail->addReplyTo($replyTo, $data['name'] ?? '');
             $mail->Subject = $subject;
             $mail->Body = $message;
@@ -47,7 +81,7 @@ function sendContactEmail(array $data): array {
     $headers[] = 'Reply-To: ' . $replyTo;
     $headers[] = 'Content-Type: text/plain; charset=UTF-8';
 
-    $sent = mail($to, $subject, $message, implode("\r\n", $headers));
+    $sent = mail(implode(', ', $recipients), $subject, $message, implode("\r\n", $headers));
     return ['ok' => $sent, 'provider' => 'mail'];
 }
 
@@ -65,6 +99,13 @@ if ($rawBody !== '') {
 
 if (empty($data)) {
     $data = $_POST;
+}
+
+// Simple honeypot: bots that fill the hidden "website" field get a silent success.
+if (!empty(trim((string)($data['website'] ?? '')))) {
+    http_response_code(200);
+    echo json_encode(['ok' => true, 'message' => 'Contact submission delivered successfully.']);
+    exit;
 }
 
 foreach (['name', 'email', 'message'] as $required) {

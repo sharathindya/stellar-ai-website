@@ -14,6 +14,10 @@
   # /billing/assets/ and are served as files, ahead of the homepage fallback.
   RewriteRule ^billing/?$ /billing/index.html [L]
 
+  # Standalone Stellar Academy page. A real file (not the SPA shell) so /academy and
+  # /academy/ survive a direct load and a refresh on Hostinger.
+  RewriteRule ^academy/?$ /academy/index.html [L]
+
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
   RewriteRule . /index.html [L]
