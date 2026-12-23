@@ -4,7 +4,7 @@ header('Content-Type: application/json; charset=utf-8');
 // Recipients: comma-separated STELLAR_CONTACT_TO if set, otherwise both default inboxes.
 function contactRecipients(): array {
     $configured = trim((string)(getenv('STELLAR_CONTACT_TO') ?: ''));
-    $raw = $configured !== '' ? $configured : 'sarath@stellaragents.in,murphy@stellaragents.in';
+    $raw = $configured !== '' ? $configured : 'connect@stellaragents.in,murphy@stellaragents.in';
     $recipients = [];
     foreach (explode(',', $raw) as $address) {
         $address = trim(str_replace(["\r", "\n"], '', $address));
