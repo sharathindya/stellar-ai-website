@@ -1,0 +1,10 @@
+import React from 'react';
+import { renderToString } from 'react-dom/server';
+import { StaticRouter } from 'react-router';
+import App from '@/App';
+
+export function render(url = '/') {
+    return renderToString(
+        <App Router={StaticRouter} routerProps={{ location: url }} />
+    );
+}

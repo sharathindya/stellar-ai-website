@@ -16,6 +16,8 @@ import Seo from '@/components/Seo';
 import Scene from '@/components/Scene';
 import { HowItWorks, CtaBand } from '@/components/V2Blocks';
 import { ContactCard, FooterCompany } from '@/components/CompanyContact';
+import { AboutSection, ProductsSection, TeamSection } from '@/components/CompanySections';
+import { SEO } from '@/content/company';
 import ContactForm from '@/components/ContactForm';
 import CurrencySelector from '@/components/CurrencySelector';
 import { useCurrency } from '@/contexts/CurrencyContext';
@@ -412,18 +414,18 @@ const HomePage = () => {
     return (
         <div className="min-h-screen bg-black text-[#e5e5e5] font-sans">
             <Helmet>
-                <title>Stellar AI | AI Agents & Copilots for Business</title>
+                <title>{SEO.title}</title>
                 <meta
                     name="description"
-                    content="LLM-powered AI agents and copilots for healthcare, finance, retail, legal, logistics and education. RAG over your data, human-in-the-loop, live in days."
+                    content={SEO.description}
                 />
             </Helmet>
 
             <Seo
-                title="Stellar AI — AI Agents & Copilots for Business"
-                description="LLM-powered AI agents and copilots with guardrails and human review."
+                title={SEO.title}
+                description={SEO.description}
                 image={HERO_IMG}
-                siteName="Stellar AI"
+                siteName="Stellar Agents"
             />
 
             {/* Glowing Reordered Navbar */}
@@ -476,7 +478,12 @@ const HomePage = () => {
             </header>
 
             {/* Hero Section */}
-            <Scene id="top" slot="hero" as="h1" eager title="AI agents that do the busywork. You keep control." sub="Human-in-the-loop agents and copilots. Live in days, not months." cta="Try 6 live agent demos" href="#demo" />
+            <Scene id="top" slot="hero" as="h1" eager title="AI products that do the busywork. You keep control." sub="Human-in-the-loop AI agents and copilots, built by Stellar Agents." cta="Try 6 live agent demos" href="#demo" />
+
+            {/* Company, products and founder: also present in the prerendered HTML. */}
+            <AboutSection />
+            <ProductsSection />
+            <TeamSection />
 
             <section id="sandbox" className="relative overflow-hidden py-20 lg:py-28 bg-black">
                 <div className="pointer-events-none absolute -top-40 left-1/2 -translate-x-1/2 h-[500px] w-[800px] rounded-full bg-teal-500/10 opacity-60 hidden" />
@@ -578,7 +585,7 @@ const HomePage = () => {
             </section>
 
             {/* Animated SVG Workflow Node Particles Graph */}
-            <Scene id="scene-how" slot="how" label="How it works" title="Tell us the task. We build the agent." sub="You approve, it runs, inside the tools you already use." cta="See the 3 steps" href="#how-it-works" />
+            <Scene id="scene-how" slot="how" label="How it works" title="From task to working AI agent" sub="You approve, it runs, inside the tools you already use." cta="See the 3 steps" href="#how-it-works" />
 
             <HowItWorks />
 

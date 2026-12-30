@@ -11,9 +11,17 @@ export const CURRENCIES = {
 const CurrencyContext = createContext();
 
 export const CurrencyProvider = ({ children }) => {
-    const [currency, setCurrencyState] = useState(() => {
-        return localStorage.getItem('stellar_currency') || 'USD';
-    });
+    // Start from the default so the first client render matches the prerendered HTML,
+    // then restore the saved choice after hydration.
+    const [currency, setCurrencyState] = useState('USD');
+    useEffect(() => {
+        try {
+            const saved = localStorage.getItem('stellar_currency');
+            if (saved && CURRENCIES[saved]) setCurrencyState(saved);
+        } catch {
+            // Storage can be unavailable (private mode); keep the default.
+        }
+    }, []);
 
     const setCurrency = (code) => {
         if (CURRENCIES[code]) {
