@@ -36,28 +36,26 @@ export const TEAM = {
         {
             name: 'Pavithra Udayasuriyan',
             role: 'Co-Founder',
-            bio: 'Pavithra Udayasuriyan is a co-founder of Stellar Agents, a brand of StellarOne Health Technologies Private Limited.',
         },
     ],
 };
 
 export const PRODUCTS = {
-    eyebrow: 'Products',
-    title: 'Our products',
-    intro: 'What we are building, and where each product stands today.',
-    items: [
-        {
-            name: 'OneUp',
-            status: 'In pre-launch development',
-            description: 'OneUp is an 8-dimension general wellness mobile app for adults. It helps people reflect on eight areas of everyday wellbeing through simple check-ins and self-assessments. OneUp is not a medical device.',
-            link: { href: '/oneup/', label: 'OneUp legal and support' },
-        },
-        {
-            name: 'AI agents for healthcare revenue cycle management',
-            status: 'Early development (pre-MVP)',
-            description: 'We are exploring AI agents that help medical billing teams with repetitive revenue cycle tasks, such as reviewing denied claims. This is an early-stage concept and is not a launched product.',
-        },
-    ],
+    eyebrow: 'Product',
+    title: 'Our product: OneUp',
+    intro: 'OneUp is the wellness app we are building at Stellar Agents.',
+    item: {
+        name: 'OneUp',
+        status: 'In pre-launch development',
+        description: 'OneUp is an 8-dimension general wellness mobile app for adults (18+). It is not a medical device.',
+        features: [
+            'Self-assessment across 8 dimensions of wellbeing',
+            'Short daily routines',
+            'Educational Learn modules',
+            'AI Companion chat',
+        ],
+        link: { href: '/oneup/', label: 'OneUp legal and support' },
+    },
 };
 
 export const SEO = {

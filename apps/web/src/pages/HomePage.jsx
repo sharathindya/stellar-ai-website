@@ -434,6 +434,7 @@ const HomePage = () => {
 
                     {/* Reasonably Reordered Header Tabs */}
                     <nav className="ml-10 mr-6 hidden items-center gap-6 xl:flex">
+                        <a href="#products" className="nav-link">Product</a>
                         <a href="#demo" className="nav-link">Demos</a>
                         <a href="#capabilities" className="nav-link">What we build</a>
                         <a href="#industries" className="nav-link">Industries</a>
@@ -465,6 +466,7 @@ const HomePage = () => {
                 {menuOpen && (
                     <nav id="mobile-menu" className="xl:hidden border-t border-white/10 bg-black px-6 py-6" onClick={() => setMenuOpen(false)}>
                         <ul className="flex flex-col gap-5">
+                            <li><a href="#products" className="nav-link">Product</a></li>
                             <li><a href="#demo" className="nav-link">Demos</a></li>
                             <li><a href="#capabilities" className="nav-link">What we build</a></li>
                             <li><a href="#industries" className="nav-link">Industries</a></li>
