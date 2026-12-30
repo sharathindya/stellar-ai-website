@@ -1,7 +1,7 @@
 import React from 'react';
 import { Mail, Building2, MapPin } from 'lucide-react';
 
-export const EMAIL = 'support@stellaragents.in';
+export const EMAIL = 'connect@stellaragents.in';
 const ADDRESS = 'WeWork Olympia Cyberspace, No 21/22, Arulayiammanpet 2nd St, Alandur Rd, Guindy, Chennai, Tamil Nadu 600032, India';
 const LEGAL = 'STELLARONE HEALTH TECHNOLOGIES PRIVATE LIMITED';
 

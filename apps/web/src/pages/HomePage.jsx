@@ -11,11 +11,12 @@ import {
 } from 'lucide-react';
 import { toast } from 'sonner';
 import Reveal from '@/components/Reveal';
-import CountUp from '@/components/CountUp';
 import Seo from '@/components/Seo';
 import Scene from '@/components/Scene';
 import { HowItWorks, CtaBand } from '@/components/V2Blocks';
 import { ContactCard, FooterCompany } from '@/components/CompanyContact';
+import { AboutSection, ProductsSection, TeamSection } from '@/components/CompanySections';
+import { SEO } from '@/content/company';
 import ContactForm from '@/components/ContactForm';
 import CurrencySelector from '@/components/CurrencySelector';
 import { useCurrency } from '@/contexts/CurrencyContext';
@@ -40,12 +41,10 @@ const INDUSTRY_SHOWCASES = {
         id: 'healthcare',
         icon: Orbit,
         sector: 'Healthcare & Clinical',
-        badge: 'HIPAA & ABDM-aligned',
+        badge: 'Healthcare & Clinical',
         headline: 'Revenue Cycle Management (RCM) & Clinical Triage Agents',
         problem: 'Hospitals lose 12-15% of revenue due to claim denials, manual code audits, and slow E-Prescription data entry.',
         solution: 'Autonomous RCM agents audit rejected claims against CMS guidelines, generate formal medical necessity appeal packages, and map ABHA health IDs straight-through.',
-        impactUSD: 450000,
-        impactMetric: 'Illustrative: potential yearly recovered claims for a 100-bed hospital',
         inputSample: `POST /api/rcm/audit
 Claim: CLM-90812 | Code: 99214 | Denial Reason: CO-50 (Non-covered)
 Patient ABHA: 91-8810-4910-1200`,
@@ -57,12 +56,10 @@ Recovery Amount: $4,850.00 | Medical Necessity Attached.`
         id: 'fintech',
         icon: Landmark,
         sector: 'FinTech & BFSI',
-        badge: 'SOC 2 & DPDP-aligned',
+        badge: 'FinTech & BFSI',
         headline: 'Automated KYC/AML Underwriting & Fraud Triage',
         problem: 'Manual compliance review of loan documents, passport scans, and AML watchlist screening takes 48-72 hours per applicant.',
         solution: 'Agentic document pipelines extract identity fields, cross-check OFAC/PEP watchlists in real-time, and flag suspicious transactions in real time.',
-        impactUSD: 680000,
-        impactMetric: 'Illustrative: potential reduction in compliance review costs',
         inputSample: `EVENT: LoanApplicationSubmitted
 Applicant: Apex Capital LLC | Tax ID: 84-99182
 Document: Passport_Scan_v2.pdf`,
@@ -78,8 +75,6 @@ Income Verification: $240,000 Verified via Bank API.`
         headline: 'WhatsApp & Email Customer Support Agents',
         problem: 'Customer support teams are overwhelmed during peak sales events with repetitive order tracking and refund queries.',
         solution: 'AI agent teams triage incoming WhatsApp and email messages, verify Shopify order statuses, process automated refunds under threshold, and update Zendesk CRM.',
-        impactUSD: 320000,
-        impactMetric: 'Illustrative: potential savings in support labour',
         inputSample: `WHATSAPP INCOMING: +1 (415) 882-9012
 "Where is my order #ST-9912? I need a refund if it hasn't shipped!"`,
         outputSample: `💬 AUTO-RESOLVED & NOTIFIED
@@ -93,8 +88,6 @@ Income Verification: $240,000 Verified via Bank API.`
         headline: 'Contract Redlining & Regulatory Compliance Auditor',
         problem: 'Reviewing 50-page Master Services Agreements and lease deeds for DPDP Act 2023 and indemnity risks takes hours of legal counsel time.',
         solution: 'Legal agents extract clauses, highlight liability caps exceeding policy limits, redline non-compliant data retention terms, and export DOCX summaries.',
-        impactUSD: 510000,
-        impactMetric: 'Illustrative: potential yearly reduction in outside legal review fees',
         inputSample: `DOCUMENT: Master_Services_Agreement_2026.docx
 Check: DPDP Act 2023 Section 8 & Indemnity Clause 12.1`,
         outputSample: `⚖️ REDLINE COMPLETE: 2 CLAUSES MODIFIED
@@ -109,8 +102,6 @@ Clause 12.1: Liability capped at 2x annual contract value.`
         headline: 'Customs Documentation & PO Cross-Referencing',
         problem: 'Mismatched line items between bills of lading, commercial invoices, and ERP purchase orders cause port delays and storage fines.',
         solution: 'Vision OCR agents parse multi-lingual shipping manifests, cross-reference line items against SAP / Oracle ERP, and auto-correct customs tariff codes.',
-        impactUSD: 420000,
-        impactMetric: 'Illustrative: potential yearly savings in demurrage & port penalties',
         inputSample: `MANIFEST PARSED: BOL_Shipment_9901.pdf
 Items: 400 Units Microcontrollers (HS Code 8542.31)`,
         outputSample: `📦 ERP MATCH CONFIRMED (PO #PO-8812)
@@ -125,8 +116,6 @@ Status: Cleared for automated warehouse intake.`
         headline: 'Research Synthesis & Study Copilot Agents',
         problem: 'Researchers and students struggle to synthesize hundreds of academic papers into structured literature reviews and course briefs.',
         solution: 'Agentic paper summarizers query arXiv and PubMed, extract methodology parameters, synthesize comparative tables, and draft publication briefs.',
-        impactUSD: 190000,
-        impactMetric: 'Illustrative: potential value of hours saved per research department',
         inputSample: `QUERY: "Synthesize 10 recent papers on LLM Quantization techniques for edge devices."`,
         outputSample: `📚 LITERATURE BRIEF GENERATED
 Top Method: AWQ vs. GPTQ 4-bit Quantization
@@ -172,7 +161,7 @@ await crew.kickoff({ task: "Audit smart contract security" });`
         id: 'healthcare',
         icon: Orbit,
         title: 'Healthcare AI & Clinical RCM Automation',
-        badge: 'HIPAA & ABDM-aligned',
+        badge: 'Healthcare & Clinical',
         summary:
             'Agent suites for Revenue Cycle Management (RCM), claim denial resolution, clinical triage automation, and EHR integrations.',
         points: ['RCM claim denial analysis & automated appeal generation', 'E-Prescription & triage workflows with doctor review gates', 'ABHA / ABDM health ID data pipeline integration'],
@@ -216,7 +205,7 @@ if (audit.vulnerabilities.length > 0) {
         badge: 'Your Data Stays With You',
         summary:
             'Deploy fine-tuned 7B and 14B quantized models (DeepSeek-R1, Llama 3) inside private VPCs or on-prem servers so your data never leaves your environment.',
-        points: ['Private vLLM & Ollama inference server deployment', 'Domain-specific dataset distillation & LoRA fine-tuning', 'Isolated data boundaries aligned with DPDP and SOC 2 practices'],
+        points: ['Private vLLM & Ollama inference server deployment', 'Domain-specific dataset distillation & LoRA fine-tuning', 'Isolated data boundaries for private deployments'],
         codeSnippet: `const localInference = new PrivateVLLMServer({
   model: "deepseek-r1-distill-llama-8b-q4",
   maxGPUVideoRAM: "16GB",
@@ -240,12 +229,6 @@ const STACK_ITEMS = [
     { name: 'Runway', tag: 'AI Video Production', logo: runwayLogo },
 ];
 
-const OUTCOMES = [
-    { icon: Gauge, value: 62, suffix: '%', label: 'Average reduction in manual handling time across automated processes' },
-    { icon: ShieldCheck, value: 99.4, suffix: '%', label: 'Straight-through processing accuracy with review gates' },
-    { icon: Sparkles, value: 3, suffix: ' wks', label: 'Speed from discovery workshop to first live production agent' },
-    { icon: Zap, value: 10, suffix: 'x', label: 'Throughput increase for claims, support, and document workflows' }
-];
 
 const CERTIFICATION_COHORTS_PREVIEW = [
     {
@@ -253,7 +236,7 @@ const CERTIFICATION_COHORTS_PREVIEW = [
         duration: '12 Weeks (Live Cohort)',
         priceUSD: 1499,
         stipendUSD: 500,
-        desc: 'Master multi-agent orchestration, tool routing, memory design, and production deployment on real client codebases.'
+        desc: 'Master multi-agent orchestration, tool routing, memory design, and production deployment.'
     },
     {
         title: 'Enterprise GraphRAG & MLOps',
@@ -300,7 +283,7 @@ Estimated Recovery: $4,850.00`
         ],
         output: `🚀 5 LEADS ENRICHED & OUTREACH QUEUED
 1. Apex Health (VP Ops) - "Loved your launch on ABDM interoperability..."
-2. CareFlow Inc (COO) - "Automating claims processing with 99.4% accuracy..."
+2. CareFlow Inc (COO) - "Automating claims processing for our billing team..."
 Outreach scheduled for Tuesday 09:00 AM PST.`
     },
     doc: {
@@ -412,18 +395,18 @@ const HomePage = () => {
     return (
         <div className="min-h-screen bg-black text-[#e5e5e5] font-sans">
             <Helmet>
-                <title>Stellar AI | AI Agents & Copilots for Business</title>
+                <title>{SEO.title}</title>
                 <meta
                     name="description"
-                    content="LLM-powered AI agents and copilots for healthcare, finance, retail, legal, logistics and education. RAG over your data, human-in-the-loop, live in days."
+                    content={SEO.description}
                 />
             </Helmet>
 
             <Seo
-                title="Stellar AI — AI Agents & Copilots for Business"
-                description="LLM-powered AI agents and copilots with guardrails and human review."
+                title={SEO.title}
+                description={SEO.description}
                 image={HERO_IMG}
-                siteName="Stellar AI"
+                siteName="Stellar Agents"
             />
 
             {/* Glowing Reordered Navbar */}
@@ -432,6 +415,7 @@ const HomePage = () => {
 
                     {/* Reasonably Reordered Header Tabs */}
                     <nav className="ml-10 mr-6 hidden items-center gap-6 xl:flex">
+                        <a href="#products" className="nav-link">Product</a>
                         <a href="#demo" className="nav-link">Demos</a>
                         <a href="#capabilities" className="nav-link">What we build</a>
                         <a href="#industries" className="nav-link">Industries</a>
@@ -463,6 +447,7 @@ const HomePage = () => {
                 {menuOpen && (
                     <nav id="mobile-menu" className="xl:hidden border-t border-white/10 bg-black px-6 py-6" onClick={() => setMenuOpen(false)}>
                         <ul className="flex flex-col gap-5">
+                            <li><a href="#products" className="nav-link">Product</a></li>
                             <li><a href="#demo" className="nav-link">Demos</a></li>
                             <li><a href="#capabilities" className="nav-link">What we build</a></li>
                             <li><a href="#industries" className="nav-link">Industries</a></li>
@@ -476,7 +461,12 @@ const HomePage = () => {
             </header>
 
             {/* Hero Section */}
-            <Scene id="top" slot="hero" as="h1" eager title="AI agents that do the busywork. You keep control." sub="Human-in-the-loop agents and copilots. Live in days, not months." cta="Try 6 live agent demos" href="#demo" />
+            <Scene id="top" slot="hero" as="h1" eager title="AI products that do the busywork. You keep control." sub="Human-in-the-loop AI agents and copilots, built by Stellar Agents." cta="Try 6 live agent demos" href="#demo" />
+
+            {/* Company, products and founder: also present in the prerendered HTML. */}
+            <AboutSection />
+            <ProductsSection />
+            <TeamSection />
 
             <section id="sandbox" className="relative overflow-hidden py-20 lg:py-28 bg-black">
                 <div className="pointer-events-none absolute -top-40 left-1/2 -translate-x-1/2 h-[500px] w-[800px] rounded-full bg-teal-500/10 opacity-60 hidden" />
@@ -578,7 +568,7 @@ const HomePage = () => {
             </section>
 
             {/* Animated SVG Workflow Node Particles Graph */}
-            <Scene id="scene-how" slot="how" label="How it works" title="Tell us the task. We build the agent." sub="You approve, it runs, inside the tools you already use." cta="See the 3 steps" href="#how-it-works" />
+            <Scene id="scene-how" slot="how" label="How it works" title="From task to working AI agent" sub="You approve, it runs, inside the tools you already use." cta="See the 3 steps" href="#how-it-works" />
 
             <HowItWorks />
 
@@ -784,13 +774,6 @@ const HomePage = () => {
                                     </div>
                                 </div>
 
-                                <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-4">
-                                    <p className="text-[11px] font-mono text-emerald-400 uppercase tracking-widest">ESTIMATED IMPACT (ILLUSTRATIVE)</p>
-                                    <h4 className="font-display text-2xl font-extrabold text-emerald-400 mt-1">
-                                        +{format(activeIndustry.impactUSD)}
-                                    </h4>
-                                    <p className="text-xs text-[#a3a3a3] mt-0.5">{activeIndustry.impactMetric}</p>
-                                </div>
                             </div>
 
                             {/* Interactive Input/Output Payload Showcase */}
@@ -850,7 +833,7 @@ const HomePage = () => {
                                     <p className="text-xs font-mono text-neutral-300 font-bold mb-3">{format(c.priceUSD)} / cohort</p>
                                     <p className="text-xs text-[#a3a3a3] leading-relaxed mb-4">{c.desc}</p>
                                     <p className="text-[11px] font-mono text-neutral-300 bg-[#050505] p-2 rounded border border-white/10 mb-6">
-                                        💰 Includes {format(c.stipendUSD)} Real Client Stipend
+                                        💰 Includes {format(c.stipendUSD)} Project Stipend
                                     </p>
                                 </div>
                                 <a
@@ -918,14 +901,10 @@ const HomePage = () => {
                                 {format(monthlySavingsUSD)} / mo
                             </h3>
 
-                            <div className="mt-6 grid grid-cols-2 gap-4 border-t border-white/10 pt-6 text-left">
+                            <div className="mt-6 border-t border-white/10 pt-6 text-left">
                                 <div>
                                     <p className="text-[10px] font-mono text-[#a3a3a3] uppercase">YEARLY HOURS RECLAIMED</p>
                                     <p className="text-xl font-bold text-[#e5e5e5] font-mono">{hoursSavedYearly.toLocaleString()} hrs</p>
-                                </div>
-                                <div>
-                                    <p className="text-[10px] font-mono text-[#a3a3a3] uppercase">TARGET STP ACCURACY</p>
-                                    <p className="text-xl font-bold text-neutral-300 font-mono">99.4%</p>
                                 </div>
                             </div>
 
@@ -942,7 +921,7 @@ const HomePage = () => {
             </section>
 
             {/* Audit & Contact Section */}
-            <Scene id="scene-contact" slot="contact" label="Get started" title="Book a free 30-minute discovery call" sub="Write to support@stellaragents.in or use the form below." cta="Contact us" href="#contact" />
+            <Scene id="scene-contact" slot="contact" label="Get started" title="Book a free 30-minute discovery call" sub="Write to connect@stellaragents.in or use the form below." cta="Contact us" href="#contact" />
 
             <section id="contact" className="py-24 max-w-7xl mx-auto px-6 lg:px-8">
                 <div className="grid gap-12 lg:grid-cols-2 items-center">
@@ -953,10 +932,6 @@ const HomePage = () => {
                         </p>
 
                         <div className="mt-8 space-y-4">
-                            <div className="flex items-center gap-3 text-sm text-[#a3a3a3]">
-                                <ShieldCheck className="h-5 w-5 text-neutral-300" />
-                                <span>Built for HIPAA, ABDM & DPDP-aligned data practices</span>
-                            </div>
                             <div className="flex items-center gap-3 text-sm text-[#a3a3a3]">
                                 <Lock className="h-5 w-5 text-neutral-300" />
                                 <span>Your data is never used to train models</span>

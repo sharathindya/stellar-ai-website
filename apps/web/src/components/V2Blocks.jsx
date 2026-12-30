@@ -4,7 +4,7 @@ import { MessageSquare, Plug, ShieldCheck, ArrowRight, Mail } from 'lucide-react
 const STEPS = [
     { icon: MessageSquare, title: 'Tell us the task', desc: 'Share the repetitive work: support tickets, claims, documents, leads or reports.' },
     { icon: Plug, title: 'We build and connect your agent', desc: 'An LLM-powered agent, grounded in your data with RAG and plugged into the tools you already use.' },
-    { icon: ShieldCheck, title: 'You approve, it runs', desc: 'Human-in-the-loop checks and guardrails on every step. Go live in days, then scale.' },
+    { icon: ShieldCheck, title: 'You approve, it runs', desc: 'Human-in-the-loop checks and guardrails on every step.' },
 ];
 
 export const HowItWorks = () => (
@@ -39,8 +39,8 @@ export const CtaBand = ({ primaryHref = '#contact', primaryLabel = 'Book a free 
                 <a href={primaryHref} className="inline-flex min-h-[48px] items-center gap-2 rounded-full bg-white px-6 text-sm font-semibold text-black transition hover:bg-neutral-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-300">
                     {primaryLabel} <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </a>
-                <a href="mailto:support@stellaragents.in" className="inline-flex min-h-[48px] items-center gap-2 rounded-xl border border-white/15 px-6 text-sm font-semibold text-[#e5e5e5] transition hover:border-white/40">
-                    <Mail className="h-4 w-4 text-neutral-300" aria-hidden="true" /> support@stellaragents.in
+                <a href="mailto:connect@stellaragents.in" className="inline-flex min-h-[48px] items-center gap-2 rounded-xl border border-white/15 px-6 text-sm font-semibold text-[#e5e5e5] transition hover:border-white/40">
+                    <Mail className="h-4 w-4 text-neutral-300" aria-hidden="true" /> connect@stellaragents.in
                 </a>
             </div>
         </div>
