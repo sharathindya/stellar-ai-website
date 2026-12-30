@@ -22,9 +22,6 @@ const OPEN_POSITIONS_RAW = [
         category: 'Engineering',
         type: 'Full-Time',
         location: 'Remote / Chennai, India',
-        minSalaryUSD: 160000,
-        maxSalaryUSD: 220000,
-        equity: '0.5% Equity',
         desc: 'Lead the design of autonomous multi-agent orchestration frameworks, fallback routing, and sub-30ms execution pipelines.',
         reqs: ['5+ yrs in distributed systems or ML engineering', 'Deep expertise in Python, Rust, LangChain, and CrewAI', 'Experience with local model quantization (7B/14B models)', 'AWS / GCP Machine Learning Certification preferred']
     },
@@ -34,9 +31,6 @@ const OPEN_POSITIONS_RAW = [
         category: 'Healthcare AI',
         type: 'Full-Time',
         location: 'Hybrid / Remote',
-        minSalaryUSD: 140000,
-        maxSalaryUSD: 190000,
-        equity: 'Equity Offered',
         desc: 'Architect HIPAA and ABDM / ABHA compliant clinical triage agents, RCM claim denial resolution, and EHR connectors.',
         reqs: ['3+ yrs working with healthcare data pipelines (HL7, FHIR, ABDM)', 'Solid understanding of HIPAA privacy rules & DPDP Act 2023', 'Proficiency with Claude 3.5 Sonnet & Vision OCR models']
     },
@@ -46,9 +40,6 @@ const OPEN_POSITIONS_RAW = [
         category: 'Engineering',
         type: 'Full-Time',
         location: 'Remote (Global)',
-        minSalaryUSD: 130000,
-        maxSalaryUSD: 175000,
-        equity: 'Equity Offered',
         desc: 'Build real-time interactive agent dashboards, visual workflow builders, and GraphRAG knowledge interfaces.',
         reqs: ['Expertise in React, TypeScript, Vite, Next.js, and WebSockets', 'Experience interfacing with vector databases (Qdrant, Pinecone)', 'Demonstrated passion for sleek glassmorphic UI aesthetics']
     },
@@ -58,9 +49,6 @@ const OPEN_POSITIONS_RAW = [
         category: 'Growth & Product',
         type: 'Full-Time',
         location: 'Remote / Chennai, India',
-        minSalaryUSD: 120000,
-        maxSalaryUSD: 160000,
-        equity: 'Uncapped Commission',
         desc: 'Partner with enterprise CTOs and healthcare leaders to quantify workflow bottlenecks and scope production agent pilots.',
         reqs: ['3+ yrs in technical B2B SaaS sales or AI consulting', 'Ability to conduct technical discovery workshops', 'Strong network across MSMEs, Startups, or Healthcare enterprise']
     }
@@ -301,12 +289,9 @@ const CareersPage = () => {
                                     </span>
                                 </div>
 
-                                <h3 className="font-display text-xl font-bold text-[#e5e5e5] group-hover:text-white transition mb-2">
+                                <h3 className="font-display text-xl font-bold text-[#e5e5e5] group-hover:text-white transition mb-3">
                                     {pos.title}
                                 </h3>
-                                <p className="text-xs font-mono text-neutral-300 font-semibold mb-3">
-                                    {format(pos.minSalaryUSD, { compact: true })} - {format(pos.maxSalaryUSD, { compact: true })} + {pos.equity}
-                                </p>
                                 <p className="text-sm text-[#a3a3a3] mb-6 leading-relaxed">
                                     {pos.desc}
                                 </p>
