@@ -1,0 +1,5 @@
+# Stellar Agents - https://stellaragents.in/
+User-agent: *
+Allow: /
+
+Sitemap: https://stellaragents.in/sitemap.xml
